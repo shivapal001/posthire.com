@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Your Creator Profile | PostHire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --card-bg: rgba(25, 25, 25, 0.6);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-setup {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .niche-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .niche-option {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .niche-option:hover {
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .niche-option.active {
+            border-color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: white;
+            color: black;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .niche-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+        
+        <div class="profile-setup">
+            <div class="header">
+                <h1>Setup Your Creator Profile</h1>
+                <p>Let startups discover your amazing work</p>
+            </div>
+
+            <form id="creatorProfileForm">
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Basic Information</h2>
+                    
+                    <div class="form-group">
+                        <label>Profile Photo URL</label>
+                        <input type="url" id="profilePhoto" placeholder="https://example.com/your-photo.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bio *</label>
+                        <textarea id="bio" required placeholder="Tell startups about yourself and your content creation journey..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Your Niche(s) *</label>
+                        <div class="niche-selector">
+                            <div class="niche-option" onclick="toggleNiche('AI')">AI</div>
+                            <div class="niche-option" onclick="toggleNiche('Finance')">Finance</div>
+                            <div class="niche-option" onclick="toggleNiche('Startup')">Startup</div>
+                            <div class="niche-option" onclick="toggleNiche('Tech')">Tech</div>
+                            <div class="niche-option" onclick="toggleNiche('Lifestyle')">Lifestyle</div>
+                            <div class="niche-option" onclick="toggleNiche('Business')">Business</div>
+                            <div class="niche-option" onclick="toggleNiche('Marketing')">Marketing</div>
+                            <div class="niche-option" onclick="toggleNiche('SaaS')">SaaS</div>
+                            <div class="niche-option" onclick="toggleNiche('Education')">Education</div>
+                            <div class="niche-option" onclick="toggleNiche('Health')">Health</div>
+                        </div>
+                        <input type="hidden" id="niches" name="niches" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-chart-line"></i> Social Media & Audience</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Instagram Handle</label>
+                            <input type="text" id="instagram" placeholder="@username">
+                        </div>
+                        <div class="form-group">
+                            <label>YouTube Channel</label>
+                            <input type="text" id="youtube" placeholder="@channel">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>LinkedIn Profile</label>
+                            <input type="url" id="linkedin" placeholder="linkedin.com/in/username">
+                        </div>
+                        <div class="form-group">
+                            <label>Twitter/X Handle</label>
+                            <input type="text" id="twitter" placeholder="@username">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Total Audience Size *</label>
+                            <select id="audienceSize" required>
+                                <option value="">Select range</option>
+                                <option value="1K-10K">1K - 10K</option>
+                                <option value="10K-50K">10K - 50K</option>
+                                <option value="50K-100K">50K - 100K</option>
+                                <option value="100K-500K">100K - 500K</option>
+                                <option value="500K+">500K+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Engagement Rate</label>
+                            <input type="text" id="engagementRate" placeholder="e.g., 5%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-briefcase"></i> Work & Pricing</h2>
+                    
+                    <div class="form-group">
+                        <label>Past Collaborations</label>
+                        <textarea id="pastCollabs" placeholder="List brands or startups you've worked with (one per line)"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pricing (Optional)</label>
+                            <input type="text" id="pricing" placeholder="e.g., Starting from ₹5,000">
+                        </div>
+                        <div class="form-group">
+                            <label>Portfolio URL</label>
+                            <input type="url" id="portfolio" placeholder="https://yourportfolio.com">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Complete Profile Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const selectedNiches = [];
+
+        function toggleNiche(niche) {
+            const element = event.target;
+            const index = selectedNiches.indexOf(niche);
+            
+            if (index > -1) {
+                selectedNiches.splice(index, 1);
+                element.classList.remove('active');
+            } else {
+                selectedNiches.push(niche);
+                element.classList.add('active');
+            }
+            
+            document.getElementById('niches').value = selectedNiches.join(',');
+        }
+
+        document.getElementById('creatorProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (selectedNiches.length === 0) {
+                alert('Please select at least one niche');
+                return;
+            }
+
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            const creatorProfile = {
+                userId: currentUser.id,
+                name: currentUser.name,
+                email: currentUser.email,
+                whatsapp: currentUser.whatsapp,
+                profilePhoto: document.getElementById('profilePhoto').value || 'https://via.placeholder.com/150',
+                bio: document.getElementById('bio').value,
+                niches: selectedNiches,
+                instagram: document.getElementById('instagram').value,
+                youtube: document.getElementById('youtube').value,
+                linkedin: document.getElementById('linkedin').value,
+                twitter: document.getElementById('twitter').value,
+                audienceSize: document.getElementById('audienceSize').value,
+                engagementRate: document.getElementById('engagementRate').value,
+                pastCollabs: document.getElementById('pastCollabs').value.split('\n').filter(c => c.trim()),
+                pricing: document.getElementById('pricing').value,
+                portfolio: document.getElementById('portfolio').value,
+                createdAt: new Date().toISOString(),
+                featured: false
+            };
+
+            const creators = JSON.parse(localStorage.getItem('creators') || '[]');
+            creators.push(creatorProfile);
+            localStorage.setItem('creators', JSON.stringify(creators));
+
+            // Update current user
+            currentUser.profileComplete = true;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            alert('Profile created successfully!');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
